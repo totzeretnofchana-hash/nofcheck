@@ -1,0 +1,7 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+body{@apply bg-cream text-gray-800 font-sans}
+.btn{@apply bg-olive text-white rounded-lg px-4 py-2 text-sm font-medium hover:bg-olive-dark disabled:opacity-50}
+.btn2{@apply border border-sage rounded-lg px-3 py-2 text-sm bg-white hover:bg-sage-light}
+.inp{@apply w-full border border-gray-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:border-olive}
+.card{@apply bg-white rounded-xl border border-gray-200 p-4 shadow-sm}
+@media print{.noprint{display:none!important}}
