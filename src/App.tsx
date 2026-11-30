@@ -63,7 +63,7 @@ function Projects({ open }: { open: (id: string) => void }) {
   const save = async () => {
     if (!form?.name) return
     const row = { name: form.name, client: form.client, description: form.description, opened_on: form.opened_on || undefined, notes: form.notes, updated_at: new Date().toISOString() }
-    if (form.id) await db.from('projects').update(row).eq('id', form.id); else { const { data } = await db.from('projects').insert(row).select().single(); if (data) { setForm(null); return open(data.id) } }
+    if (form.id) await db.from('projects').update(row).eq('id', form.id); else { const { data, error } = await db.from('projects').insert(row).select().single(); if (error) { alert('שגיאה: ' + error.message); return } if (data) { setForm(null); return open(data.id) } }
     setForm(null); load()
   }
   const del = async (p: Project) => { if (confirm(`למחוק את הפרויקט "${p.name}" וכל התכניות שבו? אי אפשר לשחזר.`)) { await db.from('projects').delete().eq('id', p.id); load() } }
